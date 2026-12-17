@@ -1,0 +1,5 @@
+# Fichier gere par Ansible - controles Oreade lus par le serveur Zabbix
+# Nombre de noeuds membres du cluster vus par CE noeud (2 = sain, 1 = degrade ou partition)
+UserParameter=cluster.nodes.online,/usr/bin/sudo -n /usr/sbin/crm_node -l | /usr/bin/grep -c member
+# 1 si la VIP est portee par CE noeud, 0 sinon (la somme sur n1 et n2 doit valoir 1)
+UserParameter=cluster.vip.local,/usr/sbin/ip -4 -o addr show | /usr/bin/grep -c ' {{ oreade_vip }}/'

@@ -1,0 +1,17 @@
+$ ss -lntp (ports Zabbix)
+LISTEN 0      4096         0.0.0.0:10051      0.0.0.0:*    zabbix_server
+LISTEN 0      80         127.0.0.1:3306       0.0.0.0:*    mariadbd
+LISTEN 0      511          0.0.0.0:8080       0.0.0.0:*    nginx
+LISTEN 0      4096               *:10050            *:*    zabbix_agent2
+LISTEN 0      4096            [::]:10051         [::]:*    zabbix_server
+
+$ tail -5 /var/log/zabbix/zabbix_server.log
+ 13994:20261217:104859.330 item "Zabbix server:zabbix[process,report manager,avg,busy]" became not supported: No "report manager" processes started.
+ 14068:20261217:104904.154 resuming Zabbix agent checks on host "Zabbix server": connection restored
+ 13994:20261217:104928.418 item "Zabbix server:zabbix[connector_queue]" became not supported: connector is not initialized: please check "StartConnectors" configuration parameter
+ 13994:20261217:104929.426 item "Zabbix server:zabbix[process,connector manager,avg,busy]" became not supported: No "connector manager" processes started.
+ 13994:20261217:104930.438 item "Zabbix server:zabbix[process,connector worker,avg,busy]" became not supported: No "connector worker" processes started.
+
+$ nombre de tables de la base zabbix
+tables_zabbix
+203

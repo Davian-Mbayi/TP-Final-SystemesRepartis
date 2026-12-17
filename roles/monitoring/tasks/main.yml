@@ -1,0 +1,75 @@
+- name: Verifier la presence des commandes utilisees par les controles
+  ansible.builtin.stat:
+    path: "{{ item }}"
+  loop:
+    - /usr/sbin/crm_node
+    - /usr/sbin/ip
+    - /usr/bin/grep
+    - /usr/bin/sudo
+  register: monitoring_bin
+
+- name: Refuser de continuer si une commande manque
+  ansible.builtin.assert:
+    that: item.stat.exists
+    fail_msg: "Commande absente : {{ item.item }}"
+  loop: "{{ monitoring_bin.results }}"
+  loop_control:
+    label: "{{ item.item }}"
+
+- name: Telecharger le paquet du depot Zabbix 7.0
+  ansible.builtin.get_url:
+    url: "{{ oreade_zabbix_release_url }}"
+    dest: "{{ oreade_zabbix_release_file }}"
+    mode: "0644"
+
+- name: Installer le depot Zabbix
+  ansible.builtin.apt:
+    deb: "{{ oreade_zabbix_release_file }}"
+  register: monitoring_repo
+
+- name: Rafraichir l'index apt apres ajout du depot
+  ansible.builtin.apt:
+    update_cache: true
+  when: monitoring_repo is changed
+
+- name: Installer l'agent Zabbix 2
+  ansible.builtin.apt:
+    name: zabbix-agent2
+    state: present
+
+- name: Pointer l'agent vers le serveur Zabbix et nommer l'hote
+  ansible.builtin.lineinfile:
+    path: /etc/zabbix/zabbix_agent2.conf
+    regexp: "{{ item.regexp }}"
+    line: "{{ item.line }}"
+  loop:
+    - { regexp: '^Server=', line: "Server={{ oreade_zabbix_server }}" }
+    - { regexp: '^ServerActive=', line: "ServerActive={{ oreade_zabbix_server }}" }
+    - { regexp: '^Hostname=', line: "Hostname={{ inventory_hostname }}" }
+  notify: Redemarrer zabbix-agent2
+
+- name: Deposer les controles du cluster
+  ansible.builtin.template:
+    src: oreade-cluster.conf.j2
+    dest: /etc/zabbix/zabbix_agent2.d/oreade-cluster.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Redemarrer zabbix-agent2
+
+- name: Autoriser l'agent a lire l'etat du cluster, rien d'autre
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/zabbix-cluster
+    content: |
+      # Fichier gere par Ansible
+      zabbix ALL=(root) NOPASSWD: /usr/sbin/crm_node -l
+    owner: root
+    group: root
+    mode: "0440"
+    validate: /usr/sbin/visudo -cf %s
+
+- name: Activer et demarrer l'agent
+  ansible.builtin.systemd:
+    name: zabbix-agent2
+    enabled: true
+    state: started

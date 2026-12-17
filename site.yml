@@ -8,3 +8,7 @@
     - name: Appliquer le role web
       ansible.builtin.include_role:
         name: web
+
+    - name: Appliquer le role monitoring
+      ansible.builtin.include_role:
+        name: monitoring

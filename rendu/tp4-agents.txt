@@ -1,0 +1,8 @@
+$ zabbix_get -s 192.168.56.11 -k cluster.nodes.online
+2
+$ zabbix_get -s 192.168.56.11 -k cluster.vip.local
+1
+$ zabbix_get -s 192.168.56.12 -k cluster.nodes.online
+2
+$ zabbix_get -s 192.168.56.12 -k cluster.vip.local
+0
