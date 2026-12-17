@@ -16,11 +16,17 @@
   loop_control:
     label: "{{ item.item }}"
 
-- name: Telecharger le paquet du depot Zabbix 7.0
+- name: Chercher le paquet du depot Zabbix deja telecharge
+  ansible.builtin.stat:
+    path: "{{ oreade_zabbix_release_file }}"
+  register: monitoring_release_deb
+
+- name: Telecharger le paquet du depot Zabbix 7.0 (une seule fois)
   ansible.builtin.get_url:
     url: "{{ oreade_zabbix_release_url }}"
     dest: "{{ oreade_zabbix_release_file }}"
     mode: "0644"
+  when: not monitoring_release_deb.stat.exists
 
 - name: Installer le depot Zabbix
   ansible.builtin.apt:
