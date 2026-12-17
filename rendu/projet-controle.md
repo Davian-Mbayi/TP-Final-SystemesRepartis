@@ -34,7 +34,7 @@ Extrait de `/var/log/zabbix/alerts.log` :
 2026-12-18 00:53:35 | RESOLVED : Oreade - VIP lente | Zabbix server - gravite Average - depuis 00:52:49
 ```
 
-L'alerte s'est levée, puis s'est résolue 46 s après le retrait du délai, sans intervention dans Zabbix. La détection demande 4 mesures consécutives lentes, soit environ 1 minute au minimum.
+Le délai a été ajouté à **00:51:57** et l'alerte s'est levée à **00:52:49** : **52 s de détection**, cohérent avec les 4 mesures consécutives lentes exigées (4 x 15 s, soit environ 1 minute au maximum). L'alerte s'est résolue à 00:53:35, sans intervention dans Zabbix, après le retrait du délai.
 
 ## 4. Risque de faux positif et comment il est limité
 
