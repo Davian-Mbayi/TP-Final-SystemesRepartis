@@ -1,4 +1,5 @@
 $ git log --oneline
+55c4c07 Rendu projet J4-J5 : mbayi-davian
 c5c2b1a Runbook d'astreinte : 4 fiches (VIP, cluster, split-brain, VIP lente)
 5cda5ea Lot 3 et 4.1 : alertes, reponses, controle VIP lente
 79126a8 Lot 3 et 4.1 : alertes, reponses, controle VIP lente
