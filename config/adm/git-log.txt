@@ -1,0 +1,8 @@
+$ git log --oneline
+c5c2b1a Runbook d'astreinte : 4 fiches (VIP, cluster, split-brain, VIP lente)
+5cda5ea Lot 3 et 4.1 : alertes, reponses, controle VIP lente
+79126a8 Lot 3 et 4.1 : alertes, reponses, controle VIP lente
+fbb44f4 Role monitoring : telecharger le depot Zabbix une seule fois (--check propre)
+baeeb15 Role monitoring : agent Zabbix 2, cles cluster.nodes.online et cluster.vip.local, sudo restreint
+1c2e591 OreadeTrack 1.1 - rolling update
+99446c9 Role web Oreade - etat de reference v1.0

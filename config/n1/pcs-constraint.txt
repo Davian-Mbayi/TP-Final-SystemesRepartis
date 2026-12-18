@@ -1,0 +1,5 @@
+$ pcs constraint --full
+Location Constraints:
+Ordering Constraints:
+Colocation Constraints:
+Ticket Constraints:

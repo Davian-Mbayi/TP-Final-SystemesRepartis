@@ -1,0 +1,7 @@
+2026-12-17 23:04:25 | Test manuel | le script ecrit bien
+2026-12-17 23:58:56 | PROBLEM : Oreade - Split-brain suspecte | n1 - gravite High - depuis 23:58:56
+2026-12-17 23:59:18 | PROBLEM : Oreade - VIP indisponible | Zabbix server - gravite High - depuis 23:59:17
+2026-12-18 00:02:05 | RESOLVED : Oreade - VIP indisponible | Zabbix server - gravite High - depuis 23:59:17
+2026-12-18 00:02:17 | RESOLVED : Oreade - Split-brain suspecte | n1 - gravite High - depuis 23:58:56
+2026-12-18 00:52:49 | PROBLEM : Oreade - VIP lente | Zabbix server - gravite Average - depuis 00:52:49
+2026-12-18 00:53:35 | RESOLVED : Oreade - VIP lente | Zabbix server - gravite Average - depuis 00:52:49

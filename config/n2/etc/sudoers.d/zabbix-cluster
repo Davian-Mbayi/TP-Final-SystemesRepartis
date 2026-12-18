@@ -1,0 +1,2 @@
+# Fichier gere par Ansible
+zabbix ALL=(root) NOPASSWD: /usr/sbin/crm_node -l
