@@ -7,11 +7,11 @@ LINK ID 0 udp
 		nodeid:          2:	connected
 Quorum information
 ------------------
-Date:             Fri Dec 18 01:18:35 2026
+Date:             Fri Dec 18 11:56:32 2026
 Quorum provider:  corosync_votequorum
 Nodes:            2
 Node ID:          1
-Ring ID:          1.46
+Ring ID:          1.5b
 Quorate:          Yes
 
 Votequorum information

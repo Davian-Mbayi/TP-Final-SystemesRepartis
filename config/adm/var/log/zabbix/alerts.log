@@ -5,3 +5,7 @@
 2026-12-18 00:02:17 | RESOLVED : Oreade - Split-brain suspecte | n1 - gravite High - depuis 23:58:56
 2026-12-18 00:52:49 | PROBLEM : Oreade - VIP lente | Zabbix server - gravite Average - depuis 00:52:49
 2026-12-18 00:53:35 | RESOLVED : Oreade - VIP lente | Zabbix server - gravite Average - depuis 00:52:49
+2026-12-18 11:08:16 | PROBLEM : Oreade - Cluster degrade | n1 - gravite Average - depuis 11:08:15
+2026-12-18 11:08:19 | PROBLEM : Oreade - Split-brain suspecte | n1 - gravite High - depuis 11:08:18
+2026-12-18 11:17:45 | RESOLVED : Oreade - Cluster degrade | n1 - gravite Average - depuis 11:08:15
+2026-12-18 11:17:46 | RESOLVED : Oreade - Split-brain suspecte | n1 - gravite High - depuis 11:08:18

@@ -1,0 +1,25 @@
+2026-12-18 10:28:02  DEBUT vendredi : etat initial sain (pcs Online n1 n2, VIP ok, nodes.online=2)
+2026-12-18 10:29:21  INJECTION ORE-2041
+2026-12-18 10:29:41  constat : page d'accueil
+2026-12-18 10:37:30  bissection : couches 2 a 4 (cluster, quorum, VIP)
+2026-12-18 10:37:55  bissection : couche 5 (service local sur chaque noeud)
+2026-12-18 10:38:56  test hypothese : droits de index.html, comparaison n1 / n2, puis --check --diff
+2026-12-18 10:45:12  correction : ansible-playbook site.yml (restaure le mode 0644)
+2026-12-18 10:45:58  verification : page, sante, conformite
+2026-12-18 10:51:52  etat avant ORE-2042
+2026-12-18 11:07:26  INJECTION ORE-2042
+2026-12-18 11:07:59  INJECTION ORE-2042 : tentative 1 ECHOUEE (erreur de syntaxe nft, rien applique)
+2026-12-18 11:08:06  INJECTION ORE-2042 : tentative 2
+2026-12-18 11:08:47  constat : cluster et VIP apres 30 s
+2026-12-18 11:11:25  bissection : liens corosync, ping entre noeuds, trafic corosync, duplicat de VIP
+2026-12-18 11:12:53  test : trafic corosync (udp 5405) vu sur chaque noeud, journal corosync
+2026-12-18 11:17:23  correction : suppression de la table nft inject sur n2
+2026-12-18 11:18:09  verification : membres, VIP unique, ARP, cluster
+2026-12-18 11:25:16  etat avant ORE-2043
+2026-12-18 11:25:39  INJECTION ORE-2043
+2026-12-18 11:25:51  constat : 20 requetes sur la VIP
+2026-12-18 11:26:47  bissection : cluster, VIP, qui repond ? (en-tete X-Served-By)
+2026-12-18 11:27:11  bissection : service local sur le porteur (journaux nginx)
+2026-12-18 11:28:43  test hypothese : regle 503 dans la config nginx de n2, puis ecart avec le code
+2026-12-18 11:42:55  correction : ansible-playbook site.yml (supprime la regle 503, recharge nginx)
+2026-12-18 11:44:22  verification : 20 requetes, sante, conformite
